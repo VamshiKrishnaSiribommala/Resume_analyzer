@@ -19,3 +19,23 @@
     background-color: #F8FAFC;
     color: #0F172A;
     scroll-behavior: smooth;
+  }
+}
+
+/* Print styling for direct printing */
+@media print {
+  nav, footer, .no-print, button:not(.print-include) {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-page {
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
