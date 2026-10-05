@@ -77,3 +77,37 @@ export interface AnalysisResult {
   
   matched_skills?: string[];
   missing_skills?: string[];
+
+  skill_analysis?: SkillItem[];
+  section_analysis?: SectionAnalysisItem[];
+  resume_corrections?: ResumeCorrectionItem[];
+  
+  improved_professional_summary?: string;
+  project_improvements?: ProjectImprovementItem[];
+  learning_roadmap?: LearningRoadmapItem[];
+  
+  top_five_improvements?: string[];
+  evidence_and_confidence?: string[];
+  recommendation?: string;
+  final_summary?: string;
+  final_recommendation?: string;
+
+  // Metadata
+  id?: string;
+  analysis_date?: string;
+  resume_filename?: string;
+  jd_filename?: string;
+  raw_response?: unknown;
+  isAsync?: boolean;
+}
+
+export interface HistoryReportItem {
+  id: string;
+  candidate_name: string;
+  target_job_title?: string;
+  date: string;
+  ats_score: number;
+  job_match: number;
+  resume_filename: string;
+  data: AnalysisResult;
+}
