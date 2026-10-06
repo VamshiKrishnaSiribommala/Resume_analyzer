@@ -74,3 +74,35 @@ export function validateJobDescriptionFile(file: File | null): ValidationResult 
   }
 
   if (file.size > MAX_FILE_SIZE_BYTES) {
+    return {
+      isValid: false,
+      error: `Job description file exceeds 10 MB limit (${formatFileSize(file.size)}). Please upload a smaller file.`
+    };
+  }
+
+  const fileName = file.name.toLowerCase();
+  const hasValidExt = JD_ACCEPTED_EXTENSIONS.some((ext) => fileName.endsWith(ext));
+  const hasValidMime = file.type ? JD_ACCEPTED_MIME_TYPES.includes(file.type) : true;
+
+  if (!hasValidExt && !hasValidMime) {
+    return {
+      isValid: false,
+      error: 'Invalid job description format. Only PDF, DOCX, and TXT files are supported.'
+    };
+  }
+
+  return { isValid: true };
+}
+
+export function formatFileSize(bytes: number): string {
+  if (bytes === 0) return '0 Bytes';
+  const k = 1024;
+  const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+}
+
+export function getFileExtension(filename: string): string {
+  const parts = filename.split('.');
+  return parts.length > 1 ? parts.pop()?.toUpperCase() || '' : '';
+}
