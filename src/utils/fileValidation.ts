@@ -36,3 +36,41 @@ export function validateCandidateName(name: string): ValidationResult {
 
 export function validateResumeFile(file: File | null): ValidationResult {
   if (!file) {
+    return { isValid: false, error: 'Please upload your resume.' };
+  }
+
+  if (file.size === 0) {
+    return { isValid: false, error: 'Selected resume file is empty.' };
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
+    return {
+      isValid: false,
+      error: `Resume file exceeds 10 MB limit (${formatFileSize(file.size)}). Please upload a smaller file.`
+    };
+  }
+
+  const fileName = file.name.toLowerCase();
+  const hasValidExt = RESUME_ACCEPTED_EXTENSIONS.some((ext) => fileName.endsWith(ext));
+  const hasValidMime = file.type ? RESUME_ACCEPTED_MIME_TYPES.includes(file.type) : true;
+
+  if (!hasValidExt && !hasValidMime) {
+    return {
+      isValid: false,
+      error: 'Invalid resume format. Only PDF and DOCX files are supported.'
+    };
+  }
+
+  return { isValid: true };
+}
+
+export function validateJobDescriptionFile(file: File | null): ValidationResult {
+  if (!file) {
+    return { isValid: false, error: 'Please upload the job description.' };
+  }
+
+  if (file.size === 0) {
+    return { isValid: false, error: 'Selected job description file is empty.' };
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
