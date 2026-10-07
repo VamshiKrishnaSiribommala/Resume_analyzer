@@ -25,3 +25,33 @@ export async function extractTextFromFile(file: File): Promise<string> {
       console.warn('Could not extract text from docx via mammoth:', err);
     }
   }
+
+  // 3. PDF document
+  if (fileName.endsWith('.pdf') || file.type === 'application/pdf') {
+    try {
+      // Dynamic import to keep bundle light and configure worker
+      const pdfjsLib = await import('pdfjs-dist');
+      // Set worker if not already set
+      if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
+      }
+
+      const arrayBuffer = await file.arrayBuffer();
+      const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
+      const pdf = await loadingTask.promise;
+
+      let fullText = '';
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+        const pageStrings = textContent.items
+          .map((item) => ('str' in item ? (item as { str: string }).str : ''))
+          .filter(Boolean);
+        fullText += pageStrings.join(' ') + '\n';
+      }
+
+      const trimmed = fullText.trim();
+      if (trimmed.length > 0) {
+        return trimmed;
+      }
+    } catch (err) {
