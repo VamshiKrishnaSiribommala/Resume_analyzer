@@ -55,3 +55,27 @@ export async function extractTextFromFile(file: File): Promise<string> {
         return trimmed;
       }
     } catch (err) {
+      console.warn('PDF.js client extraction encountered an issue, trying text stream fallback:', err);
+    }
+
+    // Fallback simple stream regex extractor for raw PDF text
+    try {
+      const buffer = await file.arrayBuffer();
+      const decoder = new TextDecoder('latin1');
+      const text = decoder.decode(buffer);
+      // Extract visible text inside parentheses in BT ... ET blocks: (text) Tj
+      const matches = text.match(/\(([^)]+)\)\s*(?:Tj|'|")/g);
+      if (matches && matches.length > 5) {
+        return matches
+          .map((m) => m.replace(/^[(]/, '').replace(/[)]\s*(?:Tj|'|")$/, ''))
+          .join(' ')
+          .replace(/\\r|\\n/g, ' ')
+          .trim();
+      }
+    } catch {
+      // ignore fallback
+    }
+  }
+
+  return '';
+}
