@@ -96,3 +96,53 @@ export function generateAnalysisPDF(data: AnalysisResult): void {
   if (atsScore >= 80) doc.setTextColor(22, 163, 74);
   else if (atsScore >= 60) doc.setTextColor(37, 99, 235);
   else if (atsScore >= 40) doc.setTextColor(217, 119, 6);
+  else doc.setTextColor(220, 38, 38);
+  doc.text(`${atsScore} / 100`, margin + 6, y + 18);
+
+  // Job Match Box
+  doc.roundedRect(margin + boxWidth + 6, y, boxWidth, 26, 2, 2, 'FD');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(100, 116, 139);
+  doc.text('OVERALL JOB MATCH', margin + boxWidth + 12, y + 7);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.setTextColor(124, 58, 237);
+  doc.text(`${jobMatch}%`, margin + boxWidth + 12, y + 18);
+
+  y += 34;
+
+  const drawSectionTitle = (title: string) => {
+    checkPageBreak(14);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(23, 37, 84);
+    doc.text(title, margin, y);
+    y += 5;
+    doc.setDrawColor(203, 213, 225);
+    doc.setLineWidth(0.4);
+    doc.line(margin, y, pageWidth - margin, y);
+    y += 6;
+  };
+
+  // Matched Keywords
+  if (data.matched_keywords && data.matched_keywords.length > 0) {
+    drawSectionTitle('Matched Keywords');
+    const kwList = data.matched_keywords.map(k => typeof k === 'string' ? k : k.keyword);
+    const text = kwList.join('  •  ');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(22, 101, 52);
+    const split = doc.splitTextToSize(text, contentWidth - 4);
+    checkPageBreak(split.length * 5 + 4);
+    doc.text(split, margin + 2, y);
+    y += split.length * 5 + 6;
+  }
+
+  // Missing Keywords
+  if (data.missing_keywords && data.missing_keywords.length > 0) {
+    drawSectionTitle('Missing Job Keywords & Skills Gaps');
+    const kwList = data.missing_keywords.map(k => typeof k === 'string' ? k : k.keyword);
+    const text = kwList.join('  •  ');
+    doc.setFont('helvetica', 'normal');
