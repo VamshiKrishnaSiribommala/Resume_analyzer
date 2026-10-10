@@ -146,3 +146,52 @@ export function generateAnalysisPDF(data: AnalysisResult): void {
     const kwList = data.missing_keywords.map(k => typeof k === 'string' ? k : k.keyword);
     const text = kwList.join('  •  ');
     doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(180, 83, 9);
+    const split = doc.splitTextToSize(text, contentWidth - 4);
+    checkPageBreak(split.length * 5 + 4);
+    doc.text(split, margin + 2, y);
+    y += split.length * 5 + 6;
+  }
+
+  // Improved Professional Summary
+  if (data.improved_professional_summary) {
+    drawSectionTitle('Polished Professional Summary');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(15, 23, 42);
+    const split = doc.splitTextToSize(data.improved_professional_summary, contentWidth - 4);
+    checkPageBreak(split.length * 5 + 4);
+    doc.text(split, margin + 2, y);
+    y += split.length * 5 + 6;
+  }
+
+  // Resume Corrections
+  if (data.resume_corrections && data.resume_corrections.length > 0) {
+    drawSectionTitle('High-Impact Resume Corrections');
+    for (const corr of data.resume_corrections.slice(0, 6)) {
+      checkPageBreak(18);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.5);
+      doc.setTextColor(220, 38, 38);
+      doc.text(`Original: "${corr.original_sentence}"`, margin + 2, y);
+      y += 5;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setTextColor(22, 163, 74);
+      doc.text(`Suggested: "${corr.suggested_revision}"`, margin + 2, y);
+      y += 5;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text(`Reason: ${corr.reason} (${corr.expected_benefit})`, margin + 2, y);
+      y += 7;
+    }
+  }
+
+  // Top 5 Improvements
+  if (data.top_five_improvements && data.top_five_improvements.length > 0) {
+    drawSectionTitle('Top Strategic Improvements');
+    for (let i = 0; i < data.top_five_improvements.length; i++) {
+      checkPageBreak(10);
