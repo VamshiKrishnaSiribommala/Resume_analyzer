@@ -49,3 +49,53 @@ export const Footer: React.FC = () => {
                 >
                   How It Works
                 </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('features')}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  Features
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('about')}
+                  className="hover:text-blue-600 transition-colors"
+                >
+                  About
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* Legal / Policies */}
+          <div>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+              Legal & Privacy
+            </h4>
+            <ul className="space-y-2 text-sm text-slate-600">
+              <li>
+                <span className="hover:text-blue-600 cursor-pointer">Privacy Policy</span>
+              </li>
+              <li>
+                <span className="hover:text-blue-600 cursor-pointer">Terms of Service</span>
+              </li>
+              <li>
+                <span className="text-xs text-slate-400">Untrusted Input Protection</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p>© 2026 CareerFit AI. All rights reserved.</p>
+          <p className="text-center sm:text-right">
+            AI-driven estimation tool. Not an official employer hiring portal.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
