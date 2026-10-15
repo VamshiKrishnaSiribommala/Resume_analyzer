@@ -89,3 +89,93 @@ export const Hero: React.FC<HeroProps> = ({ onAnalyzeClick, onHowItWorksClick })
               {/* Graphic Flow Representation */}
               <div className="space-y-4">
                 {/* 2 Documents Header */}
+                <div className="grid grid-cols-2 gap-3">
+                  {/* Resume Card */}
+                  <div className="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100 flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
+                        <FileText className="w-4 h-4" />
+                      </div>
+                      <span className="text-[10px] font-bold text-blue-700 uppercase">PDF</span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Resume.pdf</p>
+                      <p className="text-[10px] text-slate-500">Alex_Smith_Resume</p>
+                    </div>
+                    {/* Simulated Text Lines */}
+                    <div className="space-y-1 pt-1">
+                      <div className="h-1.5 bg-blue-200 rounded-full w-full"></div>
+                      <div className="h-1.5 bg-blue-200 rounded-full w-4/5"></div>
+                    </div>
+                  </div>
+
+                  {/* Job Description Card */}
+                  <div className="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white">
+                        <Briefcase className="w-4 h-4" />
+                      </div>
+                      <span className="text-[10px] font-bold text-indigo-700 uppercase">DOCX</span>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-slate-800">Job_Target.docx</p>
+                      <p className="text-[10px] text-slate-500">Senior_Frontend_Role</p>
+                    </div>
+                    {/* Simulated Text Lines */}
+                    <div className="space-y-1 pt-1">
+                      <div className="h-1.5 bg-indigo-200 rounded-full w-full"></div>
+                      <div className="h-1.5 bg-indigo-200 rounded-full w-3/4"></div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Connecting AI Hub */}
+                <div className="relative py-2 flex items-center justify-center">
+                  <div className="absolute inset-x-0 h-0.5 bg-dashed bg-slate-200"></div>
+                  <div className="relative z-10 px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-md">
+                    <Sparkles className="w-3.5 h-3.5 text-blue-400 animate-spin" style={{ animationDuration: '4s' }} />
+                    <span>AI Comparison Node</span>
+                  </div>
+                </div>
+
+                {/* Result Preview Box */}
+                <div className="p-4 rounded-xl bg-gradient-to-br from-slate-900 to-blue-950 text-white space-y-3 shadow-md">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-semibold uppercase text-blue-300 tracking-wider">
+                        Live Match Score
+                      </span>
+                      <h4 className="text-sm font-bold text-white">ATS Compatibility</h4>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-2xl font-black text-emerald-400">88</span>
+                      <span className="text-xs text-slate-400 font-medium">/100</span>
+                    </div>
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                    <div className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-[88%] rounded-full"></div>
+                  </div>
+
+                  {/* Skills tags preview */}
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      ✓ React & TypeScript
+                    </span>
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      ✓ System Design
+                    </span>
+                    <span className="text-[10px] font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      ! Docker Missing
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
