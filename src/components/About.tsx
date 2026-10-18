@@ -27,3 +27,32 @@ export const About: React.FC = () => {
               </div>
               <h4 className="font-bold text-slate-800 text-base mb-1">Precision Alignment</h4>
               <p className="text-xs text-slate-500 leading-normal">
+                Direct semantic comparison against target responsibilities rather than generic buzzword counters.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-4 rounded-xl bg-slate-50/60">
+              <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                <CheckCircle className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-slate-800 text-base mb-1">Empowering Job Seekers</h4>
+              <p className="text-xs text-slate-500 leading-normal">
+                Equipping college students, engineers, and experienced professionals with clear, confident resumes.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center text-center p-4 rounded-xl bg-slate-50/60">
+              <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3">
+                <Award className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-slate-800 text-base mb-1">Actionable Growth</h4>
+              <p className="text-xs text-slate-500 leading-normal">
+                Prioritized next steps to close skill gaps and optimize phrasing for measurable hiring impact.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
