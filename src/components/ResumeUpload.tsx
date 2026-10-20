@@ -121,3 +121,43 @@ export const ResumeUpload: React.FC<ResumeUploadProps> = ({
               <button
                 type="button"
                 onClick={removeFile}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+                Remove
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-2">
+            <div className="w-11 h-11 rounded-2xl bg-white text-blue-600 shadow-xs border border-slate-200 mx-auto flex items-center justify-center">
+              <UploadCloud className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-semibold text-slate-800">
+                <span className="text-blue-600 underline underline-offset-2">Click to browse</span> or drop file
+              </p>
+              <p className="text-[11px] text-slate-400 mt-0.5">
+                Supports PDF resume (max 10 MB)
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Footer / Error row with fixed min-height for uniform alignment */}
+      <div className="min-h-[20px] flex items-center">
+        {activeError ? (
+          <p className="text-xs text-rose-600 font-medium flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{activeError}</span>
+          </p>
+        ) : (
+          <span className="text-[11px] text-slate-400">
+            {file ? '✓ File ready for analysis' : 'Maximum file size: 10 MB'}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
