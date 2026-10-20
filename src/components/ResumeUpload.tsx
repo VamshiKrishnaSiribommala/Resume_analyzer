@@ -63,3 +63,61 @@ export const ResumeUpload: React.FC<ResumeUploadProps> = ({
         ref={inputRef}
         type="file"
         accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        onChange={(e) => handleFiles(e.target.files)}
+        className="hidden"
+      />
+
+      {/* Main Drag & Drop Box */}
+      <div
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragOver(true);
+        }}
+        onDragLeave={(e) => {
+          e.preventDefault();
+          setIsDragOver(false);
+        }}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDragOver(false);
+          handleFiles(e.dataTransfer.files);
+        }}
+        onClick={() => inputRef.current?.click()}
+        className={`h-[180px] w-full border-2 border-dashed rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all ${
+          file
+            ? 'border-emerald-400 bg-emerald-50/40'
+            : isDragOver
+            ? 'border-blue-500 bg-blue-50/70 scale-[1.01]'
+            : activeError
+            ? 'border-rose-300 bg-rose-50/30'
+            : 'border-slate-300 hover:border-blue-500 hover:bg-blue-50/20 bg-slate-50/50'
+        }`}
+      >
+        {file ? (
+          <div className="w-full space-y-2">
+            <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm font-bold text-slate-900 truncate max-w-[200px] mx-auto">
+                {file.name}
+              </p>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                {getFileExtension(file.name)} • {formatFileSize(file.size)}
+              </p>
+            </div>
+            <div className="flex items-center justify-center gap-2 pt-0.5">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  inputRef.current?.click();
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-600 hover:bg-blue-100 rounded-lg transition-colors cursor-pointer"
+              >
+                <RefreshCw className="w-3 h-3" />
+                Change
+              </button>
+              <button
+                type="button"
+                onClick={removeFile}
