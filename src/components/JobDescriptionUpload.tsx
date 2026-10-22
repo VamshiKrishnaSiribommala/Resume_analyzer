@@ -62,3 +62,30 @@ export const JobDescriptionUpload: React.FC<JobDescriptionUploadProps> = ({
             textValue.trim().length >= 15
               ? 'border-emerald-400 bg-emerald-50/20 focus:border-emerald-500 focus:ring-3 focus:ring-emerald-500/10'
               : activeError
+              ? 'border-rose-300 bg-rose-50/20 focus:border-rose-500'
+              : 'border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:ring-3 focus:ring-blue-500/10 bg-slate-50/50 focus:bg-white'
+          }`}
+        />
+      </div>
+
+      {/* Footer / Error row with fixed min-height for uniform alignment */}
+      <div className="min-h-[20px] flex items-center justify-between text-[11px]">
+        {activeError ? (
+          <p className="text-xs text-rose-600 font-medium flex items-center gap-1">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+            <span>{activeError}</span>
+          </p>
+        ) : textValue.trim().length >= 15 ? (
+          <span className="text-emerald-600 font-semibold flex items-center gap-1">
+            <CheckCircle2 className="w-3 h-3" />
+            <span>{textValue.trim().length} characters entered</span>
+          </span>
+        ) : (
+          <span className="text-slate-400">
+            Paste the job requirements from the job posting
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
