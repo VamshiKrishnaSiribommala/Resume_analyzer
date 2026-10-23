@@ -92,3 +92,43 @@ export const AnalysisForm: React.FC<AnalysisFormProps> = ({ onSubmit, isLoading 
               type="submit"
               disabled={!isFormValid || isLoading}
               className={`w-full py-4 px-6 rounded-2xl font-bold text-base flex items-center justify-center gap-2.5 transition-all shadow-md cursor-pointer ${
+                isFormValid && !isLoading
+                  ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/30 hover:shadow-blue-600/40 active:scale-99'
+                  : 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
+              }`}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span>Submitting to AI Agent...</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5" />
+                  <span>Submit to AI Agent</span>
+                  <ArrowRight className="w-5 h-5" />
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+
+        {/* 3 Simple Value Badges */}
+        <div className="grid grid-cols-3 gap-2 pt-4 border-t border-slate-100 text-center text-xs text-slate-500 font-medium">
+          <div className="flex items-center justify-center gap-1.5">
+            <Zap className="w-4 h-4 text-amber-500 shrink-0" />
+            <span>Fast Results</span>
+          </div>
+          <div className="flex items-center justify-center gap-1.5">
+            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span>Private & Safe</span>
+          </div>
+          <div className="flex items-center justify-center gap-1.5">
+            <FileDown className="w-4 h-4 text-blue-500 shrink-0" />
+            <span>Free PDF Report</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
