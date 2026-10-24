@@ -29,3 +29,33 @@ export function saveReportToHistory(report: AnalysisResult): HistoryReportItem {
       ...report,
       id
     }
+  };
+
+  // Add to top, limit to 25 items
+  const updated = [historyItem, ...reports.filter(r => r.id !== id)].slice(0, 25);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  } catch (err) {
+    console.warn('Failed to save report to localStorage:', err);
+  }
+
+  return historyItem;
+}
+
+export function deleteReportFromHistory(id: string): void {
+  const reports = getSavedReports();
+  const updated = reports.filter(r => r.id !== id);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  } catch (err) {
+    console.warn('Failed to delete report from localStorage:', err);
+  }
+}
+
+export function clearReportHistory(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (err) {
+    console.warn('Failed to clear history:', err);
+  }
+}
