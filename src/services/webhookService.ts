@@ -48,3 +48,53 @@ function normalizeScore(val: unknown): number | null {
     const cleaned = val.replace(/[^0-9.]/g, '');
     const num = parseFloat(cleaned);
     if (!isNaN(num)) {
+      return Math.min(100, Math.max(0, Math.round(num)));
+    }
+  }
+  return null;
+}
+
+function extractCorePayload(raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== 'object') {
+    return {};
+  }
+
+  if (Array.isArray(raw)) {
+    if (raw.length === 0) return {};
+    const first = raw[0];
+    if (typeof first === 'object' && first !== null) {
+      if ('json' in first && typeof first.json === 'object') {
+        return extractCorePayload(first.json);
+      }
+      return extractCorePayload(first);
+    }
+    return {};
+  }
+
+  const obj = raw as Record<string, unknown>;
+
+  const wrapperKeys = ['data', 'result', 'response', 'body', 'output', 'analysis'];
+  for (const key of wrapperKeys) {
+    if (key in obj && obj[key] !== null && typeof obj[key] === 'object' && !Array.isArray(obj[key])) {
+      return extractCorePayload(obj[key]);
+    }
+    if (key in obj && typeof obj[key] === 'string') {
+      try {
+        const parsed = JSON.parse(obj[key] as string);
+        if (typeof parsed === 'object') {
+          return extractCorePayload(parsed);
+        }
+      } catch {
+        // Continue
+      }
+    }
+  }
+
+  for (const textField of ['text', 'message', 'content']) {
+    if (textField in obj && typeof obj[textField] === 'string') {
+      const textVal = (obj[textField] as string).trim();
+      const match = textVal.match(/```(?:json)?\s*([\s\S]*?)\s*```/) || [null, textVal];
+      const jsonCandidate = match[1] || textVal;
+      try {
+        const parsed = JSON.parse(jsonCandidate);
+        if (typeof parsed === 'object') {
