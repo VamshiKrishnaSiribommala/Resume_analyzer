@@ -98,3 +98,52 @@ function extractCorePayload(raw: unknown): Record<string, unknown> {
       try {
         const parsed = JSON.parse(jsonCandidate);
         if (typeof parsed === 'object') {
+          return extractCorePayload(parsed);
+        }
+      } catch {
+        // Continue
+      }
+    }
+  }
+
+  return obj;
+}
+
+export function parseAnalysisResponse(
+  rawResponse: unknown,
+  candidateName: string,
+  resumeFileName: string,
+  jdFileName: string
+): AnalysisResult {
+  const payload = extractCorePayload(rawResponse);
+
+  // Scores object or root level scores
+  const rawScores = (payload.scores as Record<string, unknown>) || {};
+  const atsScore =
+    normalizeScore(rawScores.ats_compatibility) ??
+    normalizeScore(payload.ats_score) ??
+    normalizeScore(payload.atsScore);
+
+  const jobMatch =
+    normalizeScore(rawScores.job_match) ??
+    normalizeScore(payload.match_percentage) ??
+    normalizeScore(payload.matchPercentage);
+
+  const scores: DetailedScores = {
+    ats_compatibility: atsScore ?? 75,
+    job_match: jobMatch ?? 70,
+    keyword_match: normalizeScore(rawScores.keyword_match) ?? 72,
+    technical_skills_match: normalizeScore(rawScores.technical_skills_match) ?? 74,
+    experience_match: normalizeScore(rawScores.experience_match) ?? 70,
+    education_match: normalizeScore(rawScores.education_match) ?? 85,
+    project_relevance: normalizeScore(rawScores.project_relevance) ?? 70
+  };
+
+  // Keywords
+  const matchedKeywords = Array.isArray(payload.matched_keywords)
+    ? payload.matched_keywords
+    : normalizeStringArray(payload.matched_skills ?? payload.matchedSkills);
+
+  const missingKeywords = Array.isArray(payload.missing_keywords)
+    ? payload.missing_keywords
+    : normalizeStringArray(payload.missing_skills ?? payload.missingSkills);
