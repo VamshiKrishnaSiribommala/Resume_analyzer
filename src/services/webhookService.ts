@@ -147,3 +147,54 @@ export function parseAnalysisResponse(
   const missingKeywords = Array.isArray(payload.missing_keywords)
     ? payload.missing_keywords
     : normalizeStringArray(payload.missing_skills ?? payload.missingSkills);
+
+  const partialMatches = Array.isArray(payload.partial_matches)
+    ? payload.partial_matches
+    : [];
+
+  // Section Analysis
+  const sectionAnalysis: SectionAnalysisItem[] = Array.isArray(payload.section_analysis)
+    ? payload.section_analysis.map((sec: any) => ({
+        section_name: sec.section_name || 'Section',
+        score: normalizeScore(sec.score) ?? 75,
+        what_is_good: sec.what_is_good || 'Well structured.',
+        what_is_missing: sec.what_is_missing || 'Can be expanded.',
+        what_to_correct: sec.what_to_correct || 'Clarify accomplishments.',
+        recommendation: sec.recommendation || 'Add measurable metrics.'
+      }))
+    : [];
+
+  // Resume Corrections
+  const resumeCorrections: ResumeCorrectionItem[] = Array.isArray(payload.resume_corrections)
+    ? payload.resume_corrections.map((corr: any, idx: number) => ({
+        id: corr.id || `corr_${idx}_${Date.now()}`,
+        section: corr.section || 'Experience',
+        original_sentence: corr.original_sentence || corr.original || '',
+        suggested_revision: corr.suggested_revision || corr.revision || '',
+        reason: corr.reason || 'Improves technical impact and clarity.',
+        expected_benefit: corr.expected_benefit || 'Increases ATS readability.',
+        status: 'pending'
+      }))
+    : [];
+
+  // Project Improvements
+  const projectImprovements: ProjectImprovementItem[] = Array.isArray(payload.project_improvements)
+    ? payload.project_improvements.map((proj: any) => ({
+        project_name: proj.project_name || 'Key Project',
+        current_description: proj.current_description || '',
+        recommended_description: proj.recommended_description || proj.recommendation || '',
+        suggested_keywords: normalizeStringArray(proj.suggested_keywords),
+        measurable_outcomes: proj.measurable_outcomes || '',
+        additional_features: proj.additional_features || ''
+      }))
+    : [];
+
+  // Learning Roadmap
+  const learningRoadmap: LearningRoadmapItem[] = Array.isArray(payload.learning_roadmap)
+    ? payload.learning_roadmap.map((item: any) => ({
+        priority: (item.priority === 'High' || item.priority === 'Medium' || item.priority === 'Low')
+          ? item.priority
+          : 'High',
+        skill: item.skill || 'Recommended Skill',
+        practical_project: item.practical_project || '',
+        learning_sequence: item.learning_sequence || '',
