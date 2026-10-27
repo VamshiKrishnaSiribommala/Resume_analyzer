@@ -257,3 +257,52 @@ export async function submitResumeAnalysis(
   resumeFile: File,
   jobDescriptionFile: File,
   signal?: AbortSignal
+): Promise<AnalysisResult> {
+  const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
+
+  if (!webhookUrl || webhookUrl.includes('YOUR_N8N_DOMAIN') || webhookUrl.trim() === '') {
+    throw {
+      code: 'MISSING_URL',
+      message: 'n8n Webhook URL is not configured.',
+      details: 'Please set VITE_N8N_WEBHOOK_URL in your .env configuration file.'
+    } as WebhookError;
+  }
+
+  // Extract clean plain text from job description
+  let jdText = '';
+  try {
+    jdText = await jobDescriptionFile.text();
+  } catch {
+    jdText = '';
+  }
+
+  // Extract clean human-readable plain text from resume (PDF, Word, or TXT)
+  let resumeText = '';
+  try {
+    resumeText = await extractTextFromFile(resumeFile);
+  } catch {
+    resumeText = '';
+  }
+
+  // Construct multipart/form-data
+  const formData = new FormData();
+  formData.append('candidate_name', candidateName.trim());
+  formData.append('resume', resumeFile);
+  // Also append 'data' and 'file' aliases in case n8n nodes expect default property names
+  formData.append('data', resumeFile);
+  formData.append('file', resumeFile);
+  formData.append('job_description', jobDescriptionFile);
+
+  // Clean, human-readable text fields directly available in $json.body in n8n
+  if (resumeText) {
+    formData.append('resume_text', resumeText);
+  }
+  if (jdText) {
+    formData.append('job_description_text', jdText);
+    formData.append('job_description_content', jdText);
+  }
+
+  formData.append('resume_filename', resumeFile.name);
+  formData.append('resume_filesize', resumeFile.size.toString());
+  formData.append('job_description_filename', jobDescriptionFile.name);
+  formData.append('submission_time', new Date().toISOString());
