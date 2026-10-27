@@ -198,3 +198,62 @@ export function parseAnalysisResponse(
         skill: item.skill || 'Recommended Skill',
         practical_project: item.practical_project || '',
         learning_sequence: item.learning_sequence || '',
+        thirty_day_goal: item.thirty_day_goal || '',
+        is_job_required: item.is_job_required !== false
+      }))
+    : [];
+
+  const topFive = normalizeStringArray(payload.top_five_improvements ?? payload.improvement_suggestions);
+
+  const finalRec =
+    typeof payload.final_recommendation === 'string'
+      ? payload.final_recommendation
+      : typeof payload.recommendation === 'string'
+      ? payload.recommendation
+      : typeof payload.recommendation === 'object' && payload.recommendation !== null
+      ? ((payload.recommendation as Record<string, unknown>).explanation as string) ||
+        ((payload.recommendation as Record<string, unknown>).status as string) ||
+        undefined
+      : undefined;
+
+  return {
+    success: payload.success !== false,
+    candidate_name: (typeof payload.candidate_name === 'string' && payload.candidate_name) || candidateName,
+    target_job_title: (typeof payload.target_job_title === 'string' && payload.target_job_title) || 'Target Role',
+    overall_assessment: (typeof payload.overall_assessment === 'string' && payload.overall_assessment) || 'Comprehensive Match Analysis',
+    scores,
+    ats_score: atsScore,
+    match_percentage: jobMatch,
+    matched_keywords: matchedKeywords,
+    missing_keywords: missingKeywords,
+    partial_matches: partialMatches,
+    matched_skills: normalizeStringArray(matchedKeywords),
+    missing_skills: normalizeStringArray(missingKeywords),
+    section_analysis: sectionAnalysis,
+    resume_corrections: resumeCorrections,
+    improved_professional_summary: typeof payload.improved_professional_summary === 'string'
+      ? payload.improved_professional_summary
+      : undefined,
+    project_improvements: projectImprovements,
+    learning_roadmap: learningRoadmap,
+    top_five_improvements: topFive,
+    final_summary: typeof payload.final_summary === 'string'
+      ? payload.final_summary
+      : finalRec,
+    final_recommendation: finalRec,
+    analysis_date: new Date().toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }),
+    resume_filename: resumeFileName,
+    jd_filename: jdFileName,
+    raw_response: rawResponse
+  };
+}
+
+export async function submitResumeAnalysis(
+  candidateName: string,
+  resumeFile: File,
+  jobDescriptionFile: File,
+  signal?: AbortSignal
