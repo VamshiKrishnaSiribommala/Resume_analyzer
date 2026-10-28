@@ -357,3 +357,36 @@ export async function submitResumeAnalysis(
           details: 'The n8n workflow encountered an error while processing: 1) The "Extract from File1" node specifically expects a PDF file (uploading DOCX or non-PDF causes this node to error). 2) If the Webhook node has pinned test data, click "Unpin" in n8n so it processes incoming data. 3) Ensure your AI model credentials in "Message a model" are active.'
         } as WebhookError;
       }
+
+      throw {
+        code: 'SERVER_ERROR',
+        message: `Analysis service returned status ${response.status}: ${response.statusText}`,
+        details: errorDetails || 'The webhook server failed to process the request.'
+      } as WebhookError;
+    }
+
+    let rawData: unknown = null;
+    try {
+      rawData = await response.json();
+    } catch {
+      // Plain text response
+    }
+
+    const parsed = parseAnalysisResponse(
+      rawData,
+      candidateName,
+      resumeFile.name,
+      jobDescriptionFile.name
+    );
+
+    const hasAnalysisData =
+      parsed.ats_score !== null ||
+      parsed.match_percentage !== null ||
+      (parsed.matched_keywords && parsed.matched_keywords.length > 0) ||
+      (parsed.resume_corrections && parsed.resume_corrections.length > 0) ||
+      (parsed.section_analysis && parsed.section_analysis.length > 0);
+
+    return {
+      ...parsed,
+      isAsync: !hasAnalysisData
+    };
