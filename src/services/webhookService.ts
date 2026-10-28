@@ -306,3 +306,54 @@ export async function submitResumeAnalysis(
   formData.append('resume_filesize', resumeFile.size.toString());
   formData.append('job_description_filename', jobDescriptionFile.name);
   formData.append('submission_time', new Date().toISOString());
+
+  const timeoutController = new AbortController();
+  const timeoutId = setTimeout(() => {
+    timeoutController.abort();
+  }, DEFAULT_TIMEOUT_MS);
+
+  if (signal) {
+    signal.addEventListener('abort', () => timeoutController.abort());
+  }
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      body: formData,
+      signal: timeoutController.signal
+    });
+
+    clearTimeout(timeoutId);
+
+    if (!response.ok) {
+      let errorDetails = '';
+      try {
+        const errorText = await response.text();
+        errorDetails = errorText.slice(0, 300);
+      } catch {
+        // Ignore read error
+      }
+
+      if (errorDetails.includes('not registered for POST requests')) {
+        throw {
+          code: 'SERVER_ERROR',
+          message: 'n8n Webhook HTTP Method Mismatch',
+          details: 'Your n8n Webhook node is currently configured for GET requests. In your n8n workflow canvas, open the Webhook trigger node and change "HTTP Method" from GET to POST, then re-activate the workflow.'
+        } as WebhookError;
+      }
+
+      if (errorDetails.includes('No Respond to Webhook node found')) {
+        throw {
+          code: 'SERVER_ERROR',
+          message: 'Missing "Respond to Webhook" node in n8n',
+          details: 'In your n8n Webhook node parameters, set "Respond" to "Using \'Respond to Webhook\' Node" and ensure the "Respond to Webhook" node is connected at the end of your workflow.'
+        } as WebhookError;
+      }
+
+      if (errorDetails.includes('Error in workflow')) {
+        throw {
+          code: 'SERVER_ERROR',
+          message: 'n8n Workflow Execution Error',
+          details: 'The n8n workflow encountered an error while processing: 1) The "Extract from File1" node specifically expects a PDF file (uploading DOCX or non-PDF causes this node to error). 2) If the Webhook node has pinned test data, click "Unpin" in n8n so it processes incoming data. 3) Ensure your AI model credentials in "Message a model" are active.'
+        } as WebhookError;
+      }
