@@ -390,3 +390,28 @@ export async function submitResumeAnalysis(
       ...parsed,
       isAsync: !hasAnalysisData
     };
+  } catch (err: unknown) {
+    clearTimeout(timeoutId);
+
+    if (err && typeof err === 'object' && 'code' in err) {
+      throw err;
+    }
+
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw {
+        code: 'TIMEOUT',
+        message: 'The analysis request timed out.',
+        details: 'The n8n workflow took longer than 120 seconds to respond. Please check your workflow execution or try again.'
+      } as WebhookError;
+    }
+
+    const errorMsg = err instanceof Error ? err.message : String(err);
+    throw {
+      code: 'NETWORK_ERROR',
+      message: 'Failed to connect to n8n webhook service.',
+      details: errorMsg.includes('Failed to fetch')
+        ? 'Could not connect. This is typically due to CORS restrictions or network connectivity. Please ensure your n8n webhook responds with CORS headers.'
+        : errorMsg
+    } as WebhookError;
+  }
+}
