@@ -121,3 +121,44 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
               <Clock className="w-4 h-4 text-blue-600" />
               <span>Elapsed Time: {elapsedSeconds}s</span>
               <span className="text-slate-300">•</span>
+              <span className="text-slate-500">Live AI Workflow Execution</span>
+            </div>
+
+            {/* Stages overview list - Honest presentation */}
+            <div className="text-left space-y-2.5 pt-2 border-t border-slate-100">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                Pipeline Stages Executing in n8n:
+              </p>
+              <div className="space-y-2 text-xs">
+                {stages.map((stage, i) => (
+                  <div key={i} className="flex items-start gap-2.5 text-slate-600">
+                    <span className="w-4 h-4 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <span className="font-semibold text-slate-800">{stage.title}</span>
+                      <span className="text-slate-400 text-[11px] block">{stage.note}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 flex items-center justify-between text-xs text-slate-400">
+              <div className="flex items-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                <span>Encrypted transfer</span>
+              </div>
+              <button
+                onClick={onCancel}
+                className="text-slate-500 hover:text-slate-800 hover:underline cursor-pointer"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
