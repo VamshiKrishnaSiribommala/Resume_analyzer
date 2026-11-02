@@ -63,3 +63,67 @@ export const ScoreCard: React.FC<ScoreCardProps> = ({
       </div>
 
       {/* Circular Progress SVG */}
+      <div className="relative w-44 h-44 flex items-center justify-center my-2">
+        <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 160 160">
+          {/* Background circle */}
+          <circle
+            cx="80"
+            cy="80"
+            r={radius}
+            stroke="#E2E8F0"
+            strokeWidth="12"
+            fill="transparent"
+          />
+          {/* Animated score circle */}
+          <circle
+            cx="80"
+            cy="80"
+            r={radius}
+            stroke={strokeColor}
+            strokeWidth="12"
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            strokeLinecap="round"
+            fill="transparent"
+            className="transition-all duration-1000 ease-out"
+          />
+        </svg>
+
+        {/* Center Text */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+          {hasScore ? (
+            <>
+              <span className="text-4xl font-extrabold tracking-tight text-slate-900">
+                {numScore}
+              </span>
+              <span className="text-xs font-semibold text-slate-400 -mt-0.5">
+                OUT OF 100
+              </span>
+            </>
+          ) : (
+            <span className="text-sm font-semibold text-slate-400">
+              Score Unavailable
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Explanation Footer */}
+      <div className="pt-3 border-t border-slate-100 w-full text-xs text-slate-500">
+        {hasScore ? (
+          numScore >= 80 ? (
+            <span>High probability of passing automated enterprise ATS parsers.</span>
+          ) : numScore >= 60 ? (
+            <span>Solid base, but requires targeted keyword and section adjustments.</span>
+          ) : numScore >= 40 ? (
+            <span>Significant keyword or formatting mismatch with target role.</span>
+          ) : (
+            <span>Substantial reformatting and content alignment recommended.</span>
+          )
+        ) : (
+          <span>Score was not included in the workflow analysis response.</span>
+        )}
+      </div>
+    </div>
+  );
+};
