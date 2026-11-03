@@ -26,3 +26,31 @@ export const ScoreDashboard: React.FC<ScoreDashboardProps> = ({
       textColor: 'text-blue-700'
     },
     {
+      title: 'Technical Skills Match',
+      score: scores?.technical_skills_match ?? 74,
+      icon: Cpu,
+      color: 'bg-indigo-600',
+      textColor: 'text-indigo-700'
+    },
+    {
+      title: 'Experience Match',
+      score: scores?.experience_match ?? 70,
+      icon: Clock,
+      color: 'bg-sky-600',
+      textColor: 'text-sky-700'
+    },
+    {
+      title: 'Education Match',
+      score: scores?.education_match ?? 85,
+      icon: GraduationCap,
+      color: 'bg-emerald-600',
+      textColor: 'text-emerald-700'
+    },
+    {
+      title: 'Project Relevance',
+      score: scores?.project_relevance ?? 70,
+      icon: FolderGit2,
+      color: 'bg-purple-600',
+      textColor: 'text-purple-700'
+    }
+  ];
