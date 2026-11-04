@@ -54,3 +54,33 @@ export const ScoreDashboard: React.FC<ScoreDashboardProps> = ({
       textColor: 'text-purple-700'
     }
   ];
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      {/* ATS Score Circular Card */}
+      <div className="lg:col-span-5">
+        <ScoreCard score={finalAts} />
+      </div>
+
+      {/* Breakdown Score Cards */}
+      <div className="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs space-y-5">
+        <div>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+              Comprehensive Role Fit
+            </span>
+            <span className="text-2xl font-black text-indigo-600">{finalJobMatch}%</span>
+          </div>
+
+          <h3 className="text-lg font-bold text-slate-900 mt-2">Overall Job Match</h3>
+          <p className="text-xs text-slate-500">
+            Weighted semantic comparison across all evaluation categories
+          </p>
+
+          <div className="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5 border border-slate-200 mt-3">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 transition-all duration-1000 ease-out"
+              style={{ width: `${Math.min(100, Math.max(0, finalJobMatch))}%` }}
+            />
+          </div>
+        </div>
