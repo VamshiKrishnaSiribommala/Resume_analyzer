@@ -84,3 +84,31 @@ export const ScoreDashboard: React.FC<ScoreDashboardProps> = ({
             />
           </div>
         </div>
+
+        {/* 5 Sub-category Progress Bars */}
+        <div className="space-y-3 pt-3 border-t border-slate-100">
+          {scoreMetrics.map((m, idx) => {
+            const Icon = m.icon;
+            return (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-700 flex items-center gap-1.5">
+                    <Icon className="w-3.5 h-3.5 text-slate-500" />
+                    <span>{m.title}</span>
+                  </span>
+                  <span className="font-bold text-slate-900">{m.score}%</span>
+                </div>
+                <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                  <div
+                    className={`h-full ${m.color} rounded-full transition-all duration-700`}
+                    style={{ width: `${Math.min(100, Math.max(0, m.score))}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
