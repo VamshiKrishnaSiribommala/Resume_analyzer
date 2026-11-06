@@ -57,3 +57,22 @@ export const SectionAnalysisView: React.FC<SectionAnalysisViewProps> = ({ sectio
               </div>
 
               <div className="p-3 rounded-xl bg-amber-50/50 border border-amber-100 space-y-1">
+                <span className="font-bold text-amber-800 flex items-center gap-1">
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" /> What is Missing
+                </span>
+                <p className="text-slate-700 leading-relaxed">{sec.what_is_missing}</p>
+              </div>
+            </div>
+
+            <div className="p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-xs text-slate-700 space-y-1">
+              <span className="font-bold text-blue-900 flex items-center gap-1">
+                <Lightbulb className="w-3.5 h-3.5 text-blue-600" /> Actionable Improvement
+              </span>
+              <p className="text-slate-800 leading-relaxed">{sec.recommendation}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
