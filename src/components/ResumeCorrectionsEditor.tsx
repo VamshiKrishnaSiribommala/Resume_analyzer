@@ -92,3 +92,50 @@ export const ResumeCorrectionsEditor: React.FC<ResumeCorrectionsEditorProps> = (
           </span>
           <button
             onClick={downloadImprovedText}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-xs cursor-pointer transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download Clean Text</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Improved Professional Summary */}
+      {improvedSummary && (
+        <div className="bg-gradient-to-r from-blue-50/80 to-indigo-50/60 rounded-2xl p-5 border border-blue-200/80 space-y-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-blue-600" />
+              <h4 className="text-sm font-bold text-slate-900">
+                Polished Professional Summary
+              </h4>
+            </div>
+            <button
+              onClick={() => copyText(improvedSummary, true)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-700 bg-white hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer"
+            >
+              <Copy className="w-3 h-3" />
+              <span>{copiedSummary ? 'Copied!' : 'Copy'}</span>
+            </button>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+            {improvedSummary}
+          </p>
+        </div>
+      )}
+
+      {/* Side-by-Side Corrections List */}
+      <div className="space-y-4">
+        {corrections.map((item, idx) => {
+          const isAccepted = item.status === 'accepted';
+          const isRejected = item.status === 'rejected';
+
+          return (
+            <div
+              key={item.id}
+              className={`p-5 rounded-2xl border transition-all ${
+                isAccepted
+                  ? 'border-emerald-300 bg-emerald-50/20 shadow-xs'
+                  : isRejected
+                  ? 'border-slate-200 bg-slate-50/40 opacity-60'
+                  : 'border-slate-200 bg-white hover:border-blue-300'
