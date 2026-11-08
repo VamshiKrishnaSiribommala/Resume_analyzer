@@ -186,3 +186,50 @@ export const ResumeCorrectionsEditor: React.FC<ResumeCorrectionsEditorProps> = (
 
               {/* Side-by-Side Comparison */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                {/* Original */}
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Original Sentence
+                  </span>
+                  <p className="text-slate-700 leading-relaxed font-mono">
+                    {item.original_sentence || 'N/A'}
+                  </p>
+                </div>
+
+                {/* Suggested Revision */}
+                <div className="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                      Suggested Revision
+                    </span>
+                    <button
+                      onClick={() => copyText(item.suggested_revision)}
+                      className="text-blue-600 hover:underline text-[10px] font-semibold"
+                    >
+                      Copy Text
+                    </button>
+                  </div>
+                  <p className="text-slate-900 leading-relaxed font-semibold">
+                    {item.suggested_revision}
+                  </p>
+                </div>
+              </div>
+
+              {/* Reason & Expected Benefit */}
+              <div className="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-500">
+                <div>
+                  <strong className="text-slate-700">Reason: </strong>
+                  <span>{item.reason}</span>
+                </div>
+                <div>
+                  <strong className="text-slate-700">Expected Benefit: </strong>
+                  <span>{item.expected_benefit}</span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
