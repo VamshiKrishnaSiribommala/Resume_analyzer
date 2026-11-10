@@ -30,3 +30,31 @@ export const LearningRoadmapView: React.FC<LearningRoadmapViewProps> = ({ roadma
             className="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between space-y-3"
           >
             <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span
+                  className={`text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                    item.priority === 'High'
+                      ? 'bg-rose-100 text-rose-700 border border-rose-200'
+                      : item.priority === 'Medium'
+                      ? 'bg-amber-100 text-amber-700 border border-amber-200'
+                      : 'bg-blue-100 text-blue-700 border border-blue-200'
+                  }`}
+                >
+                  {item.priority} Priority
+                </span>
+
+                {item.is_job_required ? (
+                  <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
+                    Role Prerequisite
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-medium text-slate-400">
+                    Recommended
+                  </span>
+                )}
+              </div>
+
+              <h4 className="font-bold text-slate-900 text-base">{item.skill}</h4>
+
+              {item.thirty_day_goal && (
+                <div className="text-xs text-slate-600 flex items-start gap-1.5 pt-1">
