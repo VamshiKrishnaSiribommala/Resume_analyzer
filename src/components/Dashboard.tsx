@@ -112,3 +112,61 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onLoadSampl
             onClick={handlePrint}
             className="p-3 rounded-xl text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-all cursor-pointer"
             title="Print Results"
+          >
+            <Printer className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Navigation Tabs */}
+      <div className="flex items-center gap-2 border-b border-slate-200 no-print">
+        <button
+          onClick={() => setActiveTab('overview')}
+          className={`pb-3 px-4 font-bold text-sm transition-all border-b-2 cursor-pointer ${
+            activeTab === 'overview'
+              ? 'border-blue-600 text-blue-600'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          Overview & Scores
+        </button>
+        <button
+          onClick={() => setActiveTab('editor')}
+          className={`pb-3 px-4 font-bold text-sm transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
+            activeTab === 'editor'
+              ? 'border-blue-600 text-blue-600'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Interactive Resume Editor</span>
+          {data.resume_corrections && data.resume_corrections.length > 0 && (
+            <span className="px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-800 text-[10px]">
+              {data.resume_corrections.length}
+            </span>
+          )}
+        </button>
+        <button
+          onClick={() => setActiveTab('roadmap')}
+          className={`pb-3 px-4 font-bold text-sm transition-all border-b-2 cursor-pointer ${
+            activeTab === 'roadmap'
+              ? 'border-blue-600 text-blue-600'
+              : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`}
+        >
+          Learning Roadmap & Projects
+        </button>
+      </div>
+
+      {/* TAB 1: OVERVIEW & SCORES */}
+      {activeTab === 'overview' && (
+        <div className="space-y-8 animate-in fade-in duration-150">
+          {/* SECTION 2: Score Dashboard */}
+          <ScoreDashboard
+            scores={data.scores}
+            atsScore={data.ats_score}
+            matchPercentage={data.match_percentage}
+          />
+
+          {/* SECTION 3: Keyword Comparison (Matched, Missing, Partial) */}
+          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
