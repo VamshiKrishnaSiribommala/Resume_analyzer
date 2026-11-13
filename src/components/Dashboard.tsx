@@ -170,3 +170,60 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onLoadSampl
 
           {/* SECTION 3: Keyword Comparison (Matched, Missing, Partial) */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+            <div className="space-y-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                Keyword Matching
+              </span>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mt-1.5">
+                Keyword Comparison Analysis
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-500">
+                Evaluation of job keywords demonstrated in your resume versus missing competencies.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* Matched */}
+              <div className="p-5 rounded-2xl bg-emerald-50/40 border border-emerald-200 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-emerald-200/60">
+                  <span className="font-bold text-emerald-900 text-sm flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Matched Keywords
+                  </span>
+                  <span className="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">
+                    {data.matched_keywords?.length || 0}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.matched_keywords && data.matched_keywords.length > 0 ? (
+                    data.matched_keywords.map((kw, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-emerald-800 border border-emerald-200 shadow-2xs"
+                      >
+                        {typeof kw === 'string' ? kw : kw.keyword}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-400 italic">None specified.</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Missing */}
+              <div className="p-5 rounded-2xl bg-rose-50/40 border border-rose-200 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-rose-200/60">
+                  <span className="font-bold text-rose-900 text-sm flex items-center gap-1.5">
+                    <AlertCircle className="w-4 h-4 text-rose-600" /> Missing Keywords
+                  </span>
+                  <span className="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">
+                    {data.missing_keywords?.length || 0}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.missing_keywords && data.missing_keywords.length > 0 ? (
+                    data.missing_keywords.map((kw, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200 shadow-2xs"
+                      >
+                        {typeof kw === 'string' ? kw : kw.keyword}
