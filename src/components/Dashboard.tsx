@@ -227,3 +227,68 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onLoadSampl
                         className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-rose-800 border border-rose-200 shadow-2xs"
                       >
                         {typeof kw === 'string' ? kw : kw.keyword}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-400 italic">None specified.</span>
+                  )}
+                </div>
+              </div>
+
+              {/* Partial */}
+              <div className="p-5 rounded-2xl bg-amber-50/40 border border-amber-200 space-y-3">
+                <div className="flex items-center justify-between pb-2 border-b border-amber-200/60">
+                  <span className="font-bold text-amber-900 text-sm flex items-center gap-1.5">
+                    <HelpCircle className="w-4 h-4 text-amber-600" /> Partial Matches
+                  </span>
+                  <span className="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                    {data.partial_matches?.length || 0}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {data.partial_matches && data.partial_matches.length > 0 ? (
+                    data.partial_matches.map((kw, idx) => (
+                      <span
+                        key={idx}
+                        className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white text-amber-800 border border-amber-200 shadow-2xs"
+                      >
+                        {typeof kw === 'string' ? kw : kw.keyword}
+                      </span>
+                    ))
+                  ) : (
+                    <span className="text-xs text-slate-400 italic">No partial matches.</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 4: Section-by-Section Analysis */}
+          <SectionAnalysisView sections={data.section_analysis} />
+
+          {/* SECTION 9: Top Improvements & Final Recommendation */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Top 5 Improvements */}
+            {data.top_five_improvements && data.top_five_improvements.length > 0 && (
+              <div className="bg-white rounded-3xl border border-slate-200 p-6 space-y-4 shadow-xs">
+                <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
+                  <TrendingUp className="w-4 h-4 text-blue-600" />
+                  <h4 className="font-bold text-slate-900 text-sm">Top Priority Improvements</h4>
+                </div>
+                <div className="space-y-2.5">
+                  {data.top_five_improvements.map((imp, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
+                      <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <p className="leading-relaxed">{imp}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Final AI Recommendation */}
+            <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-3 shadow-md flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
