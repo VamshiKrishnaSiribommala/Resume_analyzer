@@ -292,3 +292,67 @@ export const Dashboard: React.FC<DashboardProps> = ({ data, onReset, onLoadSampl
             <div className="p-6 rounded-3xl bg-slate-900 text-white space-y-3 shadow-md flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 mb-2">
+                  <Sparkles className="w-4 h-4 text-blue-400" />
+                  <h4 className="font-bold text-white text-sm">Strategic Recommendation</h4>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  {data.final_recommendation || data.recommendation || 'Incorporate the suggested measurable metrics into your work experience bullet points to maximize ATS ranking.'}
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Overall Assessment: {data.overall_assessment || 'Good Match'}</span>
+                <button
+                  onClick={() => setActiveTab('editor')}
+                  className="text-blue-400 hover:text-blue-300 font-semibold cursor-pointer"
+                >
+                  Edit Resume →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: LIVE RESUME EDITOR (SECTION 5 & 6) */}
+      {activeTab === 'editor' && (
+        <div className="space-y-6 animate-in fade-in duration-150">
+          <ResumeCorrectionsEditor
+            corrections={data.resume_corrections || []}
+            improvedSummary={data.improved_professional_summary}
+            candidateName={data.candidate_name}
+          />
+        </div>
+      )}
+
+      {/* TAB 3: LEARNING ROADMAP & PROJECTS (SECTION 7 & 8) */}
+      {activeTab === 'roadmap' && (
+        <div className="space-y-8 animate-in fade-in duration-150">
+          {/* SECTION 7: Project Improvements */}
+          <ProjectImprovementsView projects={data.project_improvements} />
+
+          {/* SECTION 8: Learning Roadmap */}
+          <LearningRoadmapView roadmap={data.learning_roadmap} />
+        </div>
+      )}
+
+      {/* Bottom CTA */}
+      <div className="text-center pt-4 no-print flex items-center justify-center gap-3">
+        <button
+          onClick={handleDownloadPDF}
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 active:scale-98 transition-all cursor-pointer"
+        >
+          <Download className="w-4 h-4" />
+          <span>Download Comprehensive PDF</span>
+        </button>
+        <button
+          onClick={onReset}
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 active:scale-98 transition-all cursor-pointer"
+        >
+          <RefreshCw className="w-4 h-4 text-slate-500" />
+          <span>Analyze Another</span>
+        </button>
+      </div>
+    </div>
+  );
+};
