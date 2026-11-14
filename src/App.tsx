@@ -42,3 +42,51 @@ export const App: React.FC = () => {
   }, []);
 
   const handleFormSubmit = async (
+    candidateName: string,
+    resumeFile: File,
+    jdFile: File
+  ) => {
+    setLastSubmission({ candidateName, resumeFile, jdFile });
+    setWebhookError(null);
+    setIsSubmitting(true);
+
+    const controller = new AbortController();
+    setAbortController(controller);
+
+    try {
+      const result = await submitResumeAnalysis(
+        candidateName,
+        resumeFile,
+        jdFile,
+        controller.signal
+      );
+      setIsSubmitting(false);
+
+      // Always transition to the clean Submission confirmation screen
+      setIsSubmitted(true);
+      setShowDashboard(false);
+
+      if (!result.isAsync) {
+        setAnalysisResult(result);
+      } else {
+        setAnalysisResult(null);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err: unknown) {
+      setIsSubmitting(false);
+      setWebhookError(err as WebhookError);
+    }
+  };
+
+  const handleRetry = () => {
+    if (lastSubmission) {
+      handleFormSubmit(
+        lastSubmission.candidateName,
+        lastSubmission.resumeFile,
+        lastSubmission.jdFile
+      );
+    }
+  };
+
+  const handleCancelLoading = () => {
