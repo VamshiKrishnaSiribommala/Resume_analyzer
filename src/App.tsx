@@ -90,3 +90,77 @@ export const App: React.FC = () => {
   };
 
   const handleCancelLoading = () => {
+    if (abortController) {
+      abortController.abort();
+    }
+    setIsSubmitting(false);
+    setWebhookError(null);
+  };
+
+  const handleResetToForm = () => {
+    setIsSubmitted(false);
+    setShowDashboard(false);
+    setAnalysisResult(null);
+    setWebhookError(null);
+    setLastSubmission(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectHistoryReport = (report: HistoryReportItem) => {
+    setAnalysisResult(report.data);
+    setShowDashboard(true);
+    setIsSubmitted(false);
+    setHistoryOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleDeleteHistory = (id: string) => {
+    deleteReportFromHistory(id);
+    setSavedReports(getSavedReports());
+  };
+
+  const handleClearHistory = () => {
+    clearReportHistory();
+    setSavedReports([]);
+  };
+
+  const handleDemoPreview = () => {
+    const candidateName = lastSubmission?.candidateName || 'Vamshi Krishna Siribommala';
+    const resumeName = lastSubmission?.resumeFile?.name || 'Vamshi_Krishna_Resume.pdf';
+    const jdName = lastSubmission?.jdFile?.name || 'Job_Description.txt';
+
+    setAnalysisResult({
+      success: true,
+      candidate_name: candidateName,
+      target_job_title: 'Senior Full-Stack Software Engineer',
+      overall_assessment: 'Strong Candidate Match with High Technical Alignment',
+      scores: {
+        ats_compatibility: 88,
+        job_match: 84,
+        keyword_match: 86,
+        technical_skills_match: 89,
+        experience_match: 82,
+        education_match: 92,
+        project_relevance: 85
+      },
+      ats_score: 88,
+      match_percentage: 84,
+      matched_keywords: [
+        'React',
+        'TypeScript',
+        'Node.js',
+        'PostgreSQL',
+        'REST APIs',
+        'Tailwind CSS',
+        'Git',
+        'Unit Testing'
+      ],
+      missing_keywords: [
+        'Kubernetes Cluster Orchestration',
+        'AWS CloudFormation / Terraform',
+        'GraphQL Schema Federation'
+      ],
+      partial_matches: [
+        'Docker (Local compose used; production container orchestration missing)',
+        'CI/CD (GitHub Actions configured; enterprise Jenkins pipelines missing)'
+      ],
