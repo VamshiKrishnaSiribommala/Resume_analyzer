@@ -164,3 +164,76 @@ export const App: React.FC = () => {
         'Docker (Local compose used; production container orchestration missing)',
         'CI/CD (GitHub Actions configured; enterprise Jenkins pipelines missing)'
       ],
+      section_analysis: [
+        {
+          section_name: 'Professional Summary',
+          score: 85,
+          what_is_good: 'Concise, clearly defines full-stack scope and years of experience.',
+          what_is_missing: 'Could state target senior architectural leadership focus.',
+          what_to_correct: 'Replace passive phrases with strong engineering achievements.',
+          recommendation: 'Highlight 5+ years building distributed SaaS products with measurable latency reductions.'
+        },
+        {
+          section_name: 'Work Experience',
+          score: 88,
+          what_is_good: 'Strong action verbs, clearly stated frontend & API responsibilities.',
+          what_is_missing: 'Missing concrete performance metrics (e.g. latency, throughput).',
+          what_to_correct: 'Group technical stack tags under each role experience block.',
+          recommendation: 'Quantify impact (e.g. "reduced bundle size by 35% and improved page speed").'
+        },
+        {
+          section_name: 'Technical Skills',
+          score: 92,
+          what_is_good: 'Clean categorized groupings (Languages, Frameworks, Databases, Tools).',
+          what_is_missing: 'Cloud infrastructure keywords (AWS ECS/EKS).',
+          what_to_correct: 'Omit outdated legacy libraries to keep modern focus sharp.',
+          recommendation: 'Position TypeScript, React, and Node.js at the top of the skills section.'
+        },
+        {
+          section_name: 'Projects & Portfolio',
+          score: 84,
+          what_is_good: 'High-relevance full-stack projects showcasing modern stack.',
+          what_is_missing: 'Live deployment URLs and repository links.',
+          what_to_correct: 'Clarify individual architectural contributions versus team efforts.',
+          recommendation: 'Emphasize architectural trade-offs made during API design.'
+        },
+        {
+          section_name: 'Education & Certifications',
+          score: 95,
+          what_is_good: 'B.S. in Computer Science aligns directly with role prerequisites.',
+          what_is_missing: 'Ongoing AWS or cloud certifications.',
+          what_to_correct: 'None. Clean and appropriately formatted.',
+          recommendation: 'Keep as a concise footer block.'
+        }
+      ],
+      resume_corrections: [
+        {
+          id: 'corr_1',
+          section: 'Experience',
+          original_sentence: 'Worked on building new features for our frontend customer web application using React.',
+          suggested_revision: 'Architected and deployed customer-facing responsive interfaces in React and TypeScript, accelerating user onboarding by 28%.',
+          reason: 'Weak verb "Worked on" replaced with high-impact action verb "Architected and deployed".',
+          expected_benefit: 'Demonstrates senior ownership and quantifiable business value for ATS screening.',
+          status: 'pending'
+        },
+        {
+          id: 'corr_2',
+          section: 'Experience',
+          original_sentence: 'Responsible for writing backend REST endpoints in Node.js and connecting to PostgreSQL database.',
+          suggested_revision: 'Designed high-throughput RESTful microservices in Node.js with optimized PostgreSQL query indexing, achieving sub-100ms response times.',
+          reason: 'Passive "Responsible for" replaced with technical achievement stating measurable latency benchmarks.',
+          expected_benefit: 'Highlights database optimization and production scale qualifications.',
+          status: 'pending'
+        },
+        {
+          id: 'corr_3',
+          section: 'Projects',
+          original_sentence: 'Built an e-commerce platform with React and Stripe integration for payments.',
+          suggested_revision: 'Engineered a full-stack e-commerce platform with React, Node.js, and Stripe API, processing test transactions with secure idempotent webhook verification.',
+          reason: 'Expands technical depth around payment security and webhook reliability.',
+          expected_benefit: 'Directly matches backend API integration criteria in job description.',
+          status: 'pending'
+        }
+      ],
+      improved_professional_summary:
+        'Results-driven Senior Full-Stack Engineer with 5+ years of experience architecting high-performance web applications using React, TypeScript, and Node.js. Proven track record in designing scalable RESTful microservices, optimizing database performance, and driving developer velocity through automated CI/CD pipelines.',
