@@ -311,3 +311,58 @@ export const App: React.FC = () => {
           <Dashboard
             data={analysisResult}
             onReset={handleResetToForm}
+            onLoadSample={handleDemoPreview}
+          />
+        ) : isSubmitted && lastSubmission ? (
+          /* Submission Confirmation Screen (Default view after upload) */
+          <SubmissionSuccess
+            candidateName={lastSubmission.candidateName}
+            resumeFileName={lastSubmission.resumeFile.name}
+            onReset={handleResetToForm}
+            onPreviewDashboard={
+              analysisResult
+                ? () => {
+                    setShowDashboard(true);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                : handleDemoPreview
+            }
+          />
+        ) : (
+          /* Page 1: Upload Form */
+          <AnalysisForm
+            onSubmit={handleFormSubmit}
+            isLoading={isSubmitting}
+          />
+        )}
+      </main>
+
+      {/* History Modal */}
+      <HistoryModal
+        isOpen={historyOpen}
+        onClose={() => setHistoryOpen(false)}
+        reports={savedReports}
+        onSelectReport={handleSelectHistoryReport}
+        onDeleteReport={handleDeleteHistory}
+        onClearAll={handleClearHistory}
+      />
+
+      {/* Loading & Error Dialog */}
+      {(isSubmitting || webhookError) && (
+        <LoadingScreen
+          error={webhookError}
+          onRetry={handleRetry}
+          onCancel={handleCancelLoading}
+          onDemoPreview={handleDemoPreview}
+        />
+      )}
+
+      {/* Clean Footer */}
+      <footer className="py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+        <p>© 2026 CareerFit AI • Intelligent Resume Analyzer & Career Assistant</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
