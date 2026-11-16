@@ -237,3 +237,77 @@ export const App: React.FC = () => {
       ],
       improved_professional_summary:
         'Results-driven Senior Full-Stack Engineer with 5+ years of experience architecting high-performance web applications using React, TypeScript, and Node.js. Proven track record in designing scalable RESTful microservices, optimizing database performance, and driving developer velocity through automated CI/CD pipelines.',
+      project_improvements: [
+        {
+          project_name: 'Cloud-Native Analytics Dashboard',
+          current_description: 'A web dashboard showing analytics charts and reports.',
+          recommended_description: 'Interactive analytics platform featuring real-time data streaming, dynamic chart visualizations, and role-based access control.',
+          suggested_keywords: ['WebSockets', 'Chart.js', 'Redis Caching', 'Role-Based Access Control'],
+          measurable_outcomes: 'Rendered 50k+ daily data events with zero frame-rate drop.',
+          additional_features: 'Add automated PDF export report feature to demonstrate full-cycle utility.'
+        }
+      ],
+      learning_roadmap: [
+        {
+          priority: 'High',
+          skill: 'AWS Cloud Deployment (ECS / Fargate)',
+          practical_project: 'Deploy a containerized Node.js API with automated CI/CD to AWS ECS using Fargate.',
+          thirty_day_goal: 'Containerize an app and run it live behind an Application Load Balancer.',
+          is_job_required: true
+        },
+        {
+          priority: 'Medium',
+          skill: 'GraphQL & Apollo Federation',
+          practical_project: 'Build a unified GraphQL gateway aggregating customer and inventory REST microservices.',
+          thirty_day_goal: 'Complete schema stitching and implement cached query resolvers.',
+          is_job_required: false
+        },
+        {
+          priority: 'Low',
+          skill: 'Kubernetes Fundamentals (k8s)',
+          practical_project: 'Create local Minikube deployment manifests with ConfigMaps and Secrets.',
+          thirty_day_goal: 'Understand pod autoscaling and ingress controllers.',
+          is_job_required: false
+        }
+      ],
+      top_five_improvements: [
+        'Replace passive phrases like "worked on" with active impact verbs like "architected", "engineered", and "optimized".',
+        'Incorporate target job keywords (AWS ECS, Docker, REST APIs, Microservices) into your experience bullet points.',
+        'Add quantifiable metrics (e.g. "reduced latency by 35%", "scaled to 50k daily active users") to project accomplishments.',
+        'Adopt the improved Professional Summary to immediately establish senior engineering credibility.',
+        'Group technical competencies into clear categories (Languages, Frameworks, Cloud, Databases) at the top of your resume.'
+      ],
+      final_recommendation:
+        'Your profile has exceptionally strong frontend and core API foundations. Accepting the 3 suggested sentence enhancements and highlighting cloud deployment experience will position your application in the top tier of candidates for this role.',
+      analysis_date: new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }),
+      resume_filename: resumeName,
+      jd_filename: jdName
+    });
+
+    setIsSubmitting(false);
+    setIsSubmitted(false);
+    setShowDashboard(true);
+    setWebhookError(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
+      {/* Navigation Bar */}
+      <Navbar
+        onReset={handleResetToForm}
+        showReset={isSubmitted || showDashboard}
+        onOpenHistory={() => setHistoryOpen(true)}
+      />
+
+      {/* Main Container */}
+      <main className="flex-1 flex flex-col justify-center">
+        {showDashboard && analysisResult ? (
+          /* Full AI Results Dashboard (rendered when explicitly requested) */
+          <Dashboard
+            data={analysisResult}
+            onReset={handleResetToForm}
