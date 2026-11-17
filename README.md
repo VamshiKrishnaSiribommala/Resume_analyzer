@@ -27,3 +27,33 @@
 ---
 
 ## 📌 Overview
+
+**CareerFit AI** streamlines candidate intake and automated AI resume evaluation. Users enter their **Full Name**, upload their **Resume (PDF only)**, and paste the **Target Job Description**. The frontend extracts clean, human-readable text in-browser (`pdfjs-dist`), packages both the PDF binary and extracted text into a `multipart/form-data` payload, and dispatches it to an **n8n AI Agent Workflow**.
+
+Depending on your workflow configuration, CareerFit AI supports:
+- **Agent Intake Mode (Default):** Clean confirmation screen confirming details have been forwarded to your autonomous n8n agent for downstream processing.
+- **Interactive User Dashboard Mode:** Full evaluation dashboard with 7 weighted match scores, ATS compatibility gauge, live side-by-side resume editor, 30-day learning roadmap, local history, and multi-page PDF report export.
+
+---
+
+## 🔄 System Architecture & n8n Pipeline
+
+```mermaid
+flowchart LR
+    A["👤 Page 1: Upload Portal<br/>(Name + PDF Resume + JD)"] --> B["⚙️ In-Browser PDF Extractor<br/>(pdfjs-dist)"]
+    B --> C["📡 Multipart POST<br/>(PDF Binary + Extracted Text)"]
+    C --> D["🔗 n8n Webhook Trigger<br/>(POST /webhook/...)"]
+    D --> E["📄 Extract From PDF"]
+    E --> F["🧠 AI Model Analysis<br/>(ATS + Match + Corrections)"]
+    F --> G["🧩 JSON Parser &<br/>Respond to Webhook"]
+    G --> H{"Execution Mode"}
+    H -->|Agent Intake| I["✅ Submission Confirmation<br/>(Forwarded to Agent)"]
+    H -->|Full Evaluation| J["📊 Interactive User Dashboard<br/>(Scores & Resume Editor)"]
+```
+
+---
+
+## 🖥️ Application Screens, User Dashboard & Result Output
+
+### 1. Page 1 — Candidate Upload Portal (PDF Only)
+A focused 3-field intake form with real-time validation and clean drag-and-drop **PDF** upload:
