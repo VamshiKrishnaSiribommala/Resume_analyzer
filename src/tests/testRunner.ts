@@ -48,3 +48,28 @@ function runTests() {
 
   // TEST 3: PDF resume and TXT job description
   const jd3 = validateJobDescriptionFile(new MockFile('job_description.txt', 2048, 'text/plain') as unknown as File);
+  assert(res1.isValid && jd3.isValid, 'TEST 3: PDF resume and TXT job description accepted');
+
+  // TEST 4: Missing candidate name
+  const nameEmpty = validateCandidateName('   ');
+  const nameShort = validateCandidateName('A');
+  assert(!nameEmpty.isValid && !nameShort.isValid, 'TEST 4: Missing or short candidate name rejected');
+
+  // TEST 5: Missing resume
+  const resEmpty = validateResumeFile(null);
+  const resZero = validateResumeFile(new MockFile('empty.pdf', 0, 'application/pdf') as unknown as File);
+  assert(!resEmpty.isValid && !resZero.isValid, 'TEST 5: Missing or 0-byte resume rejected');
+
+  // TEST 6: Missing job description
+  const jdEmpty = validateJobDescriptionFile(null);
+  const jdZero = validateJobDescriptionFile(new MockFile('empty.txt', 0, 'text/plain') as unknown as File);
+  assert(!jdEmpty.isValid && !jdZero.isValid, 'TEST 6: Missing or 0-byte job description rejected');
+
+  // TEST 7: Invalid file format
+  const resInvalid = validateResumeFile(new MockFile('photo.jpg', 1024 * 50, 'image/jpeg') as unknown as File);
+  const jdInvalid = validateJobDescriptionFile(new MockFile('script.exe', 1024 * 50, 'application/octet-stream') as unknown as File);
+  assert(!resInvalid.isValid && !jdInvalid.isValid, 'TEST 7: Invalid file formats (.jpg, .exe) rejected');
+
+  // TEST 8: File larger than maximum allowed size (10 MB)
+  const resOversize = validateResumeFile(new MockFile('huge_resume.pdf', MAX_FILE_SIZE_BYTES + 1024, 'application/pdf') as unknown as File);
+  const jdOversize = validateJobDescriptionFile(new MockFile('huge_jd.txt', MAX_FILE_SIZE_BYTES + 2048, 'text/plain') as unknown as File);
