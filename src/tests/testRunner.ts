@@ -73,3 +73,27 @@ function runTests() {
   // TEST 8: File larger than maximum allowed size (10 MB)
   const resOversize = validateResumeFile(new MockFile('huge_resume.pdf', MAX_FILE_SIZE_BYTES + 1024, 'application/pdf') as unknown as File);
   const jdOversize = validateJobDescriptionFile(new MockFile('huge_jd.txt', MAX_FILE_SIZE_BYTES + 2048, 'text/plain') as unknown as File);
+  assert(!resOversize.isValid && !jdOversize.isValid, 'TEST 8: Oversized files (>10MB) rejected with clear error');
+
+  // TEST 10: Webhook returns malformed / irregular JSON parsing resilience
+  const rawArray = [
+    {
+      json: {
+        candidate_name: 'John Doe',
+        ats_score: '84',
+        match_percentage: '79',
+        matched_skills: 'Python, TypeScript, SQL',
+        missing_skills: 'Kubernetes, AWS',
+        strengths: ['Great experience', 'Strong portfolio'],
+        weaknesses: ['Limited DevOps exposure']
+      }
+    }
+  ];
+  const parsed10 = parseAnalysisResponse(rawArray, 'Fallback Name', 'resume.pdf', 'jd.pdf');
+  assert(
+    parsed10.ats_score === 84 &&
+    parsed10.match_percentage === 79 &&
+    Boolean(parsed10.matched_skills?.includes('TypeScript')) &&
+    parsed10.candidate_name === 'John Doe',
+    'TEST 10: Array with wrapped json string scores/skills parsed safely'
+  );
