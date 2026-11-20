@@ -97,3 +97,28 @@ function runTests() {
     parsed10.candidate_name === 'John Doe',
     'TEST 10: Array with wrapped json string scores/skills parsed safely'
   );
+
+  // TEST 11: Webhook returns partial analysis (graceful degradation without crashing)
+  const partialRaw = {
+    ats_score: 72,
+    // match_percentage missing
+    matched_skills: ['React']
+    // missing_skills, strengths, weaknesses all missing
+  };
+  const parsed11 = parseAnalysisResponse(partialRaw, 'Jane Smith', 'resume.pdf', 'jd.pdf');
+  assert(
+    parsed11.ats_score === 72 &&
+    parsed11.match_percentage === null &&
+    parsed11.matched_skills?.length === 1 &&
+    parsed11.missing_skills?.length === 0 &&
+    parsed11.candidate_name === 'Jane Smith',
+    'TEST 11: Partial analysis handled safely without crashes or invented data'
+  );
+
+  console.log(`\nTEST SUMMARY: ${passed} Passed, ${failed} Failed`);
+  if (failed > 0) {
+    process.exit(1);
+  }
+}
+
+runTests();
