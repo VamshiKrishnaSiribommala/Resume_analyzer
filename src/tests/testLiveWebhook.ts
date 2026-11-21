@@ -22,3 +22,29 @@ async function testLiveWebhook() {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
+
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      body: formData,
+      signal: controller.signal
+    });
+
+    clearTimeout(timeout);
+    console.log(`Response status: ${response.status} ${response.statusText}`);
+    const text = await response.text();
+    console.log(`Response body preview (first 500 chars):\n${text.slice(0, 500)}`);
+
+    try {
+      const json = JSON.parse(text);
+      console.log('Parsed JSON successfully!');
+      const parsed = parseAnalysisResponse(json, 'Alex Mercer', 'Alex_Mercer_Resume.pdf', 'Target_Job_Description.txt');
+      console.log('Normalized Analysis Result:', JSON.stringify(parsed, null, 2));
+    } catch {
+      console.log('Response was text/html (workflow may be awaiting activation or active in test mode)');
+    }
+  } catch (err: unknown) {
+    console.error('Error contacting webhook:', err);
+  }
+}
+
+testLiveWebhook();
