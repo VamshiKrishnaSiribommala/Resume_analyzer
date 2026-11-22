@@ -13,3 +13,17 @@ async function testCleanPayload() {
   formData.append('resume_text', resumeText); // CLEAN READABLE RESUME TEXT!
 
   const jdBlob = new Blob([jdText], { type: 'text/plain' });
+  formData.append('job_description', jdBlob, 'job_description.txt');
+  formData.append('job_description_text', jdText); // CLEAN READABLE JD TEXT!
+
+  console.log('Sending clean human-readable payload to n8n...');
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    body: formData
+  });
+
+  const text = await res.text();
+  console.log('n8n Response:', text);
+}
+
+testCleanPayload();
