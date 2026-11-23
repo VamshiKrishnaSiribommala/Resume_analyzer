@@ -14,3 +14,19 @@ async function testPayload() {
 
   const jdBlob = new Blob([jdText], { type: 'text/plain' });
   formData.append('job_description', jdBlob, 'job_description.txt');
+  
+  // ALSO send plain text fields in body so n8n can access directly via $json.body
+  formData.append('job_description_text', jdText);
+  formData.append('job_description_content', jdText);
+
+  console.log('Sending test payload to n8n...');
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    body: formData
+  });
+
+  const text = await res.text();
+  console.log('n8n Response:', text);
+}
+
+testPayload();
