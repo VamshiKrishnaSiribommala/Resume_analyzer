@@ -57,3 +57,34 @@ flowchart LR
 
 ### 1. Page 1 — Candidate Upload Portal (PDF Only)
 A focused 3-field intake form with real-time validation and clean drag-and-drop **PDF** upload:
+
+<div align="center">
+  <img src="docs/screenshots/upload-portal.png" alt="Page 1 - Candidate Upload Portal" width="90%" />
+</div>
+
+### 2. Sample User Dashboard — Overview & 7-Metric Scores
+Full candidate evaluation featuring circular ATS compatibility gauge, weighted job match scores, keyword comparison (Matched / Missing / Partial), and section-by-section audit:
+
+<div align="center">
+  <img src="docs/screenshots/user-dashboard.png" alt="User Dashboard - Overview and Scores" width="90%" />
+</div>
+
+### 3. Sample Result Output — Interactive Resume Editor
+Side-by-side comparison of original vs. AI-suggested resume revisions with Accept/Reject controls, live preview, clipboard copy, and `.txt` / `.pdf` export:
+
+<div align="center">
+  <img src="docs/screenshots/result-output.png" alt="Result Output - Interactive Resume Editor" width="90%" />
+</div>
+
+---
+
+## 🚀 Quickstart
+
+### 1. Prerequisites
+- **Node.js** v18+ (tested on Node v22.14.0)
+- **npm** v9+
+
+### 2. Installation
+```bash
+git clone https://github.com/VamshiKrishnaSiribommala/Resume_analyzer.git
+cd Resume_analyzer
