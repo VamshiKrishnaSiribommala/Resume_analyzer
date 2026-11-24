@@ -19,3 +19,23 @@ async function testWithRealPDF() {
   
   const resumeBlob = new Blob([pdfBytes], { type: 'application/pdf' });
   formData.append('resume', resumeBlob, 'Alex_Mercer_Resume.pdf');
+  formData.append('resume_filename', 'Alex_Mercer_Resume.pdf');
+  formData.append('resume_text', 'Alex Mercer\nSenior Software Engineer\nSkills: React, TypeScript, Node.js, PostgreSQL, Docker, AWS, Tailwind CSS\nExperience: 5 years designing and building full-stack web applications and scalable APIs.\nEducation: B.S. in Computer Science');
+
+  const jdText = 'Job Title: Senior Software Engineer\nRequirements:\n- 4+ years of React and TypeScript\n- Cloud infrastructure experience with AWS and Kubernetes\n- Strong database knowledge (PostgreSQL, Redis)\n- Excellent communication and code review skills.';
+  const jdBlob = new Blob([jdText], { type: 'text/plain' });
+  formData.append('job_description', jdBlob, 'job_description.txt');
+  formData.append('job_description_text', jdText);
+
+  console.log('Sending real valid PDF and JD to n8n...');
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    body: formData
+  });
+
+  console.log(`Status: ${res.status} ${res.statusText}`);
+  const text = await res.text();
+  console.log('n8n Response:', text.slice(0, 1000));
+}
+
+testWithRealPDF();
