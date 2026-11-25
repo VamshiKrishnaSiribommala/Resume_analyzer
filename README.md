@@ -118,3 +118,33 @@ npm run preview
 
 To connect seamlessly with your n8n instance:
 1. **Webhook Node:** Set HTTP Method to **`POST`** and Respond mode to **`Using 'Respond to Webhook' Node`** (or `When Last Node Finishes` for async intake).
+2. **Binary Property:** The frontend sends `resume`, `data`, and `file` binary fields along with clean `resume_text` and `job_description_text` body fields.
+3. **PDF Extraction:** Upload **PDF** resumes for n8n's `Extract From PDF` node and ensure test data is **unpinned** on the Webhook node.
+4. **CORS Headers:** Enable CORS (`Access-Control-Allow-Origin: *`) on the Webhook / Respond to Webhook node for browser requests.
+
+---
+
+## 📁 Project Structure
+
+```text
+Resume_analyzer/
+├── docs/
+│   └── screenshots/
+│       ├── upload-portal.png         # Page 1 PDF Upload Portal screenshot
+│       ├── user-dashboard.png        # User Dashboard screenshot
+│       └── result-output.png         # Interactive Resume Editor screenshot
+├── public/
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── components/
+│   │   ├── AnalysisForm.tsx            # 3-field candidate upload portal (Page 1)
+│   │   ├── Dashboard.tsx               # 3-tab interactive evaluation dashboard
+│   │   ├── HistoryModal.tsx            # Saved evaluation reports modal
+│   │   ├── JobDescriptionUpload.tsx    # Text-first JD input
+│   │   ├── LearningRoadmapView.tsx     # 30-day prioritized upskilling roadmap
+│   │   ├── LoadingScreen.tsx           # Multi-stage progress & diagnostics modal
+│   │   ├── NameInput.tsx               # Validated candidate name input
+│   │   ├── Navbar.tsx                  # Sticky navigation with history & reset
+│   │   ├── ProjectImprovementsView.tsx # Project enhancement recommendations
+│   │   ├── ResumeCorrectionsEditor.tsx # Interactive Accept/Reject diff editor
