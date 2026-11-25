@@ -88,3 +88,33 @@ Side-by-side comparison of original vs. AI-suggested resume revisions with Accep
 ```bash
 git clone https://github.com/VamshiKrishnaSiribommala/Resume_analyzer.git
 cd Resume_analyzer
+npm install
+```
+
+### 3. Environment Configuration
+Copy `.env.example` to `.env` and configure your n8n webhook URL:
+```bash
+cp .env.example .env
+```
+```env
+VITE_N8N_WEBHOOK_URL=https://YOUR_N8N_DOMAIN/webhook/YOUR_WEBHOOK_PATH
+```
+
+### 4. Run Locally
+```bash
+npm run dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+### 5. Build for Production
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## ⚙️ n8n Workflow Configuration Checklist
+
+To connect seamlessly with your n8n instance:
+1. **Webhook Node:** Set HTTP Method to **`POST`** and Respond mode to **`Using 'Respond to Webhook' Node`** (or `When Last Node Finishes` for async intake).
