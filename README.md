@@ -148,3 +148,33 @@ Resume_analyzer/
 │   │   ├── Navbar.tsx                  # Sticky navigation with history & reset
 │   │   ├── ProjectImprovementsView.tsx # Project enhancement recommendations
 │   │   ├── ResumeCorrectionsEditor.tsx # Interactive Accept/Reject diff editor
+│   │   ├── ResumeUpload.tsx            # Drag-and-drop PDF uploader
+│   │   ├── ScoreCard.tsx               # Circular SVG ATS score gauge
+│   │   ├── ScoreDashboard.tsx          # 7-metric weighted breakdown
+│   │   ├── SectionAnalysisView.tsx     # Section-by-section resume audit
+│   │   └── SubmissionSuccess.tsx       # Agent intake confirmation screen
+│   ├── services/
+│   │   ├── historyStorage.ts           # localStorage persistence layer
+│   │   └── webhookService.ts           # Multipart POST, timeout & resilient JSON parser
+│   ├── tests/
+│   │   ├── testRealPDF.ts              # Live n8n end-to-end PDF verification
+│   │   └── testRunner.ts               # Automated acceptance test suite
+│   ├── types/
+│   │   └── analysis.ts                 # TypeScript interfaces for AI output
+│   ├── utils/
+│   │   ├── fileValidation.ts           # Extension, MIME & 10 MB size checks
+│   │   ├── pdfGenerator.ts             # Multi-page branded jsPDF exporter
+│   │   └── resumeTextExtractor.ts      # In-browser PDF text parser
+│   ├── App.tsx                         # Top-level state & view coordinator
+│   ├── index.css                       # Tailwind v4 styles & print rules
+│   └── main.tsx                        # React 19 entry point
+├── .env.example                        # Environment variable template
+├── .gitignore
+├── index.html
+├── LICENSE
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+---
